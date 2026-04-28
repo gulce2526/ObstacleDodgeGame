@@ -5,10 +5,14 @@ public class NewMonoBehaviourScript : MonoBehaviour
 {
 
 
-    private void OnCollisionEnter(Collision collison)
+    private void OnCollisionEnter(Collision other)
     {
-        GetComponent<MeshRenderer>().material.color = Color.blue;
-        Debug.Log("Something hit me!");
+        if(other.gameObject.tag == "Player")
+        {
+            GetComponent<MeshRenderer>().material.color = Color.blue;
+            gameObject.tag = "Hit";
+            
+        }
     }
 
 }
